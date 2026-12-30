@@ -1,0 +1,18 @@
+# 视频与音频成品/中间产物不进仓库（存放位置记在 LOG.md）
+*.mp4
+*.mov
+*.wav
+*.mp3
+part*.mp4
+
+# 渲染依赖库与缓存
+.deps/
+.lib/
+__pycache__/
+*.pyc
+.fallback/
+*.dat
+
+# 系统文件
+.DS_Store
+Thumbs.db
