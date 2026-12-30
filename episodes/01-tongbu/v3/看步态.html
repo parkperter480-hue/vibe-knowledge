@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同步 · 父子步态</title>
+<style>
+*{box-sizing:border-box}
+body{background:#08131b;color:#e6eced;margin:auto;padding:18px 4vw 60px;max-width:1180px;font:16px/1.55 system-ui,sans-serif}
+h1,h2{font-size:1.2rem;font-weight:550;margin:18px 0 12px} h2{margin-top:40px}
+img,video{display:block;width:100%;max-height:74vh;object-fit:contain;background:#06131c}
+img{max-height:none}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;background:#172c39;border:1px solid #355261;border-radius:9px;color:#d3e5ed;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#ffdc95;color:#0b1923;border-color:#ffdc95}
+a{color:#ffdc95;text-underline-offset:4px}
+</style>
+<h1>同步　/　父子步态 · 3 秒循环</h1>
+<video id="clip" src="V3-父亲稳步与男孩小跑-3秒.mp4" autoplay muted loop playsinline controls></video>
+<nav><button id="play">播放 / 暂停</button><button data-speed="1" aria-pressed="true">原速</button><button data-speed="0.5">半速</button><button id="step">下一帧</button></nav>
+<h2>童年与成年　/　同一条街</h2>
+<a href="童年与成年-选色对照.jpg"><img src="童年与成年-选色对照.jpg" alt="左列是暮色，右列是深夜。从上到下依次为钟表店、成年街景和面包店。"></a>
+<p>暮色　<a href="暮色-童年.png">童年</a>　<a href="暮色-成年街景.png">成年</a>　<a href="暮色-面包店.png">面包店</a></p>
+<p>深夜　<a href="深夜-童年.png">童年</a>　<a href="深夜-成年街景.png">成年</a>　<a href="深夜-面包店.png">面包店</a></p>
+<script>
+const video=document.querySelector("video"), rates=document.querySelectorAll("[data-speed]")
+document.querySelector("#play").onclick=()=>video.paused?video.play():video.pause()
+for(const key of rates) key.onclick=()=>{
+  video.playbackRate=Number(key.dataset.speed)
+  for(const k of rates) k.setAttribute("aria-pressed",String(k===key))
+  video.play()
+}
+document.querySelector("#step").onclick=()=>{
+  video.pause()
+  video.currentTime=(Math.floor(video.currentTime*30+0.00001)+1)%90/30
+}
+</script></html>
