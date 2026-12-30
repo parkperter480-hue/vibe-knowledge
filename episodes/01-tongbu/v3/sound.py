@@ -7,7 +7,7 @@ import events
 RATE = events.RATE
 
 
-def shoe(frame, length, kind):
+def shoe(frame, length, kind, directory=WORK):
     """Sole contact plus a short scuff. No loop, room tone or musical bed."""
     rng=np.random.default_rng(frame)
     t=np.arange(round(length*RATE))/RATE
@@ -24,7 +24,7 @@ def shoe(frame, length, kind):
         out=heel+sole+np.roll(sole,round(RATE*.028))*.51
     out*=attack*np.minimum(1,(length-t)*38)
     name=f'step-{frame}.wav'
-    with wave.open(str(WORK/name),'wb') as f:
+    with wave.open(str(directory/name),'wb') as f:
         f.setparams((1,2,RATE,0,'NONE',''))
         f.writeframes((out*27000/max(abs(out))).astype('<i2').tobytes())
     return name

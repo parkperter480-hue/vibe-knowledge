@@ -111,9 +111,9 @@ def arm(p,run,near,amount,shade,lit,edge):
     # Counter-swing, shoulder first, then forearm. Flexion increases on recovery.
     side=-1 if near else 1
     swing=side*cos(pi*(p-.085))*amount
-    upper=radians((-12 if run else -5)+(41 if run else 27)*swing)
-    bend=radians((63 if run else 20)+side*(14 if run else 10)*amount*cos(pi*(p-.24)))
-    x=side*(14 if amount else 22)+5*swing
+    upper=radians((-5-7*run)+(27+14*run)*swing)
+    bend=radians((20+43*run)+side*(10+4*run)*amount*cos(pi*(p-.24)))
+    x=side*(22-8*amount)+5*swing
     y=-78+2*swing
     ex,ey=x+60*sin(upper),y+60*cos(upper)
     wx,wy=ex+57*sin(upper+bend),ey+57*cos(upper+bend)
@@ -150,7 +150,8 @@ def pack(p,amount):
     c.restore()
 
 
-def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False):
+def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False,
+                *, pose=None,look=1,smile=None,day=False):
     boy=kind=='boy'
     son=kind=='son'
     old=kind=='old'
@@ -159,7 +160,9 @@ def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False):
     c.save()
     c.translate(x,y)
     c.scale(h/400,h/400)
-    if walk:
+    if pose is not None:
+        hy,lean,feet,walk=pose
+    elif walk:
         hy,lean=body(p,boy)
         advance=TRAVEL/(10 if boy else 6)*400/h
         feet=[foot(p+i,advance,boy) for i in range(2)]
@@ -181,7 +184,9 @@ def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False):
         lit,shade,edge='466788','2A4260','91ABC3'
     elif old:
         lit,shade,edge='447979','284C57','A2B7AD'
-    arm(p,boy,False,walk,shade,lit,edge)
+    elif day:
+        lit,shade,edge='795049','4E343D','D09A71'
+    arm(p,boy and walk,False,walk,shade,lit,edge)
     if boy:
         pack(p,walk)
     rect(-46,-100,93,139,INK,1,24)
@@ -201,9 +206,11 @@ def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False):
     else:
         poly([(-35,-99),(12,-68),(37,-97),(23,-109),(-19,-107)],edge)
         poly([(-15,-103),(10,-75),(24,-108)],'E4BF85')
-    arm(p,boy,True,walk,shade,lit,edge)
+    arm(p,boy and walk,True,walk,shade,lit,edge)
     c.translate(0,181)
     if back:
         c.scale(-1,1)
-    head(boy,old,son,nod-lean*.83+walk*1.35*sin(2*pi*(p-.30)),1,blink,.58 if boy else .31)
+    if smile is None:
+        smile=.58 if boy else .31
+    head(boy,old,son,nod-lean*.83+walk*1.35*sin(2*pi*(p-.30)),look,blink,smile)
     c.restore()

@@ -129,13 +129,18 @@ def movie():
     print(video)
 
 
-if __name__=='__main__':
-    dest.mkdir(exist_ok=True,parents=True)
+def init_grade():
+    global vignette
     surface=surf()
     halo(0,530,440,'020C14',.47,2.4)
     halo(1920,530,440,'020C14',.47,2.4)
     g.c.drawRect(R(0,770,1920,310),grad(0,770,0,1080,[C('020C15',0),C('020C15',.91)]))
     vignette=surface.makeImageSnapshot()
+
+
+if __name__=='__main__':
+    dest.mkdir(exist_ok=True,parents=True)
+    init_grade()
     validate()
     for arg in sys.argv[1:]:
         if arg=='stills':
