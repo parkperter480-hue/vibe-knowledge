@@ -196,11 +196,11 @@ def readout(n):
             line(220,380,934,380,'CBE3D9',.36,2)
 
 
-def dials(n):
+def dials(n, angles=None):
     put(room)
     g.motes(n/30,.66)
     t=(n-300)/30
-    a,b=g.dbl[n-300]
+    a,b=g.dbl[n-300] if angles is None else angles
     link=sm(6.15,6.72,t)
     if link:
         line(760,347,1160,347,au,link*.43,2)

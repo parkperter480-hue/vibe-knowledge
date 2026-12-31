@@ -187,8 +187,11 @@ def grown(n):
     g.c.restore()
 
 
-def ending(n):
-    # The two pools of light continue into the title. Keep the last line legible.
+def ending(n, *, skip_title=False):
+    # In the shorter cut, settle the two lights directly above the last line.
+    # Fade the distant flashes before it appears, preserving their initial timing.
+    if skip_title and n>=3420:
+        n += 60
     if n>=3330:
         put(trial.forest)
     else:
@@ -200,13 +203,15 @@ def ending(n):
         y -= 26*sin((n-3240)/71+j)*sm(3420,3350,n)
         a = sm(3254+4*j,3276+4*j,n)*sm(3332,3300,n)
         k = n-3344-4*j
-        a += sm(-5,0,k)*(.81+.16*cos(k*.069))*sm(3599,3500,n)
+        phase = k+60*sm(3370,3420,n) if skip_title and n<3420 else k
+        a += sm(-5,0,k)*(.81+.16*cos(phase*.069))*sm(3599,3500,n)
         if a>0:
             lens(x,y,100,.95*a,blue=bool(j))
     for j in range(84):
         k = n-3367-(j*13%31)
         if k>=0:
-            star(60+j*317%1800,237+j*421%488,17+j%27,.7*sm(0,9,k)*sm(60,22,k))
+            tail = sm(3420,3401,n) if skip_title else 1
+            star(60+j*317%1800,237+j*421%488,17+j%27,.7*sm(0,9,k)*sm(60,22,k)*tail)
     if 3420<=n<3480:
         tx('同步',960,637,174,iv,1,0,tr=28,shadow=True)
     if n>=3480:
