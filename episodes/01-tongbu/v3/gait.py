@@ -151,7 +151,7 @@ def pack(p,amount):
 
 
 def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False,
-                *, pose=None,look=1,smile=None,day=False):
+                *, pose=None,look=1,smile=None):
     boy=kind=='boy'
     son=kind=='son'
     old=kind=='old'
@@ -184,8 +184,6 @@ def draw_person(x,y,h,p,kind,still=False,nod=0,back=False,blink=False,
         lit,shade,edge='466788','2A4260','91ABC3'
     elif old:
         lit,shade,edge='447979','284C57','A2B7AD'
-    elif day:
-        lit,shade,edge='795049','4E343D','D09A71'
     arm(p,boy and walk,False,walk,shade,lit,edge)
     if boy:
         pack(p,walk)

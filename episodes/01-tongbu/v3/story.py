@@ -8,7 +8,7 @@ import film as g
 import sample
 from film import surf, sm, mix, put, lens, line, tx, star, arc, au, iv, pt
 from street import camera, rect, poly, blink
-from night import shop
+from night import shop, branches
 from gait import draw_person, foot, body, Foot, TRAVEL, BOY, DAD
 
 
@@ -94,7 +94,43 @@ def bridge(n):
     g.c.restore()
 
 
+@lru_cache(None)
+def afternoon_glass():
+    """Second day's amber light and the reflected canopy, behind the walkers."""
+    old = g.c
+    layer = surf()
+    for start,end in ((328,584),(609,899),(924,1304),(1329,1592)):
+        g.c.save()
+        g.c.clipRect(g.R(start,123,end-start,463))
+        rect(start,123,end-start,463,'102C47',.22)
+        g.halo(1136,217,630,'FFB655',.43,.83)
+        g.halo(496,186,343,'FCB959',.31,1.37)
+        for x,w in [(347,109),(486,15),(718,54),(1196,126),(1352,17),(1570,89)]:
+            poly([(x,123),(x+w,123),(x+w-273,586),(x-273,586)],'FFDE94',.16)
+        g.c.saveLayer(None,g.P(.19))
+        branches(302,306,1.35,68)
+        branches(1612,417,-1.18,219)
+        g.c.restore()
+        for x in (463,750,1120,1456):
+            g.halo(x,188,134,'FFBC58',.44,1.51)
+        g.c.restore()
+    g.c = old
+    return layer.makeImageSnapshot()
+
+
 def childhood(n):
+    # Dissolve only the scene. Grade and subtitle once, after compositing.
+    blend = sm(1818,1842,n)
+    if blend in (0,1):
+        childhood_take(n, bool(blend))
+        return
+    childhood_take(n,False)
+    g.c.saveLayer(None,g.P(blend))
+    childhood_take(n,True)
+    g.c.restore()
+
+
+def childhood_take(n,later):
     if n<1710:
         # The tracking shoe insert is filmed farther along the pavement.
         dad = location(n,'dad',404,1734,968,128,15,'arrive')[0]
@@ -110,17 +146,16 @@ def childhood(n):
         window(n,844,571,1.53+.19*sm(1920,2010,n))
     else:
         window(n,877+161*sm(2010,2100,n),608,1.45)
-    later = n>=1830
+    if later:
+        put(afternoon_glass())
     nod = -20*sm(1727,1759,n)+39*sm(1964,1998,n)-19*sm(2021,2048,n)
     dad = (2040,968,86,18,'leave') if n>=2010 else (1734,968,128,15,'arrive')
-    person(n,'dad',*dad,nod=nod,day=later,back=1976<=n<2028,
+    person(n,'dad',*dad,nod=nod,back=1976<=n<2028,
            blink=blink(n) or abs(n-1976)<3 or abs(n-2028)<3,smile=.12+.66*sm(1972,2002,n))
     kid = ((2046,735,43,9,'leave') if n>=2010 else
            (1974,735,49,9,'arrive') if later else (1788,735,51,9,'arrive'))
     person(n,'boy',*kid,nod=-21*sm(1700,1750,n),smile=.65)
     g.c.restore()
-    if 1818<=n<1842:
-        star(1120,300,69,1-abs(n-1830)/12)
 
 
 def alone(n):

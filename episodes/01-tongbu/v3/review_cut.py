@@ -1,4 +1,4 @@
-"""V3.1: 720p workprint. Reuse locked pictures, render changes straight to one A/V file."""
+"""V3.2: 720p by default, --hd for native 1080p. Only one A/V output."""
 import os
 import sys
 import subprocess as sp
@@ -16,13 +16,15 @@ import story
 
 OUT = Path(os.environ['REVIEW_DIR']).resolve()
 CHECK = OUT/'验片'
-MOVIE = OUT/'同步-V3.1-720p-事件音效.mp4'
+HD = '--hd' in sys.argv[1:]
+WIDTH, HEIGHT = (1920,1080) if HD else (1280,720)
+MOVIE = OUT/f'同步-V3.2-{HEIGHT}p-事件音效.mp4'
 SHEET = CHECK/'事件表.json'
 SCRIPT = Path(__file__).resolve().parent.parent/'05-审片分镜-v3.1.md'
 TOTAL = 3510
 # Source frames, end exclusive, and destination start. No rate change in these shots.
-LOCKED = ((0,540,0), (1020,1350,900), (1680,3570,1410))
-REDRAW = ((540,900),(1230,1410),(3300,TOTAL))
+LOCKED = ((0,540,0), (1020,1350,900), (1680,2040,1410), (2340,3570,2070))
+REDRAW = ((540,900),(1230,1410),(1770,2070),(3300,TOTAL))
 
 
 def timing():
@@ -40,7 +42,7 @@ def timing():
             assert a <= int(f) < b
             hits.append((int(f),float(re.search(r'0\.\d+',sound)[0])))
     prior, cues = episode.timing()
-    for start,stop,first in LOCKED:
+    for start,stop,first in (*LOCKED,(2040,2340,1770)):
         delta = first-start
         kept = [(a+delta,b+delta,s) for a,b,s in prior if start<=a<stop]
         assert kept==[r for r in rows if first<=r[0]<stop+delta]
@@ -79,8 +81,15 @@ def compare():
 
 
 def image(f,rows):
-    s = g.surf(1280,720)
-    g.c.scale(2/3,2/3)
+    if 1770<=f<2070:
+        scene = story.draw(f+30)
+        if HD:
+            return scene
+        s = g.surf(WIDTH,HEIGHT)
+        g.box(scene,0,0,WIDTH,HEIGHT)
+        return s.makeImageSnapshot()
+    s = g.surf(WIDTH,HEIGHT)
+    g.c.scale(WIDTH/1920,HEIGHT/1080)
     if 540<=f<900:
         t,angles = clock_at(f-540)
         trial.dials(300+t,angles)
@@ -107,23 +116,27 @@ def image(f,rows):
 def render(rows,pcm):
     if MOVIE.exists():
         raise FileExistsError(MOVIE)
-    # Supply the changed pictures as one raw stream. Three independent input
+    # Supply the changed pictures as one raw stream. Independent input
     # seeks keep the untouched spans frame-accurate without staging video files.
     cmd = [FF,'-xerror','-v','error','-n']
     filters = []
     for i,(a,b,_) in enumerate(LOCKED):
         cmd += ['-ss',str(a//30),'-t',str((b-a)//30),'-i',str(episode.MOVIE)]
-        filters.append(f'[{i}:v]scale=1280:720:flags=lanczos,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[k{i}]')
-    cmd += ['-f','rawvideo','-pix_fmt','bgra','-s','1280x720','-r','30','-i','pipe:0',
+        filters.append(f'[{i}:v]scale={WIDTH}:{HEIGHT}:flags=lanczos,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[k{i}]')
+    cmd += ['-f','rawvideo','-pix_fmt','bgra','-s',f'{WIDTH}x{HEIGHT}','-r','30','-i','pipe:0',
             '-f','f32le','-ar','48000','-ac','2','-i',str(pcm)]
-    filters.append('[3:v]scale=out_color_matrix=bt709,format=yuv420p,setsar=1,split=3[x0][x1][x2]')
+    count = len(LOCKED)
+    assert count==len(REDRAW)
+    outputs = ''.join(f'[x{i}]' for i in range(count))
+    filters.append(f'[{count}:v]scale=out_color_matrix=bt709,format=yuv420p,setsar=1,split={count}{outputs}')
     first = 0
     for i,(a,b) in enumerate(REDRAW):
         last = first+(b-a)
         filters.append(f'[x{i}]trim=start_frame={first}:end_frame={last},setpts=PTS-STARTPTS[r{i}]')
         first = last
-    filters.append('[k0][r0][k1][r1][k2][r2]concat=n=6:v=1:a=0[v]')
-    cmd += ['-filter_complex',';'.join(filters),'-map','[v]','-map','4:a:0',
+    inputs = ''.join(f'[k{i}][r{i}]' for i in range(count))
+    filters.append(f'{inputs}concat=n={2*count}:v=1:a=0[v]')
+    cmd += ['-filter_complex',';'.join(filters),'-map','[v]','-map',f'{count+1}:a:0',
             '-r','30','-c:v','libx264','-crf','15','-preset','fast','-threads','5','-g','60',
             '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
             '-c:a','aac','-b:a','256k','-movflags','+faststart',str(MOVIE)]
@@ -140,24 +153,55 @@ def render(rows,pcm):
             raise RuntimeError(MOVIE)
 
 
+def check_afternoons():
+    """Track a patch of coat cloth in the encoded wide, close and tracking shots."""
+    raw = events.run('-ss',59,'-i',MOVIE,'-frames:v',300,'-an',
+                     '-vf','scale=480:270:flags=area','-pix_fmt','rgb24','-f','rawvideo','-')
+    frames = np.frombuffer(raw,np.uint8).reshape(300,270,480,3)
+    samples = []
+    for n,im in enumerate(frames,1800):
+        x = 968
+        if n<1920:
+            cx,cy,z = 960,540,1
+        elif n<2010:
+            cx,cy,z = 844,571,1.53+.19*g.sm(1920,2010,n)
+        else:
+            cx,cy,z = 877+161*g.sm(2010,2100,n),608,1.45
+            x = story.location(n,'dad',404,2040,968,86,18,'leave')[0]
+        u = round((960+z*(x+6-cx))/4)
+        v = round((540+z*(523-cy))/4)
+        cloth = im[v-6:v+6,u-6:u+6].reshape(-1,3).astype(float)
+        r,green,b = np.median(cloth,axis=0)
+        assert green-r>20 and b-r>20, (n-30,r,green,b)
+        samples.append((r,green,b))
+    print('Coat RGB median range across 300 frames:',np.min(samples,axis=0),np.max(samples,axis=0))
+    # The window changes over 24 frames while the standing pose remains fixed.
+    pane = frames[18:43,45:138,236:322].astype(float)
+    change = np.abs(pane-pane[0]).mean(axis=(1,2,3))
+    assert change[-1]>5 and np.abs(np.diff(change)).max()<change[-1]*.15,change
+    print('Dissolve OK, window change:',round(change[-1],2))
+
+
 def verify():
     log = sp.run([FF,'-hide_banner','-nostats','-xerror','-i',str(MOVIE),
                   '-map','0','-f','null','-'],stderr=sp.PIPE,check=True).stderr.decode('utf8','replace')
-    assert all(x in log for x in ('1280x720','30 fps','00:01:57.00','Audio: aac','48000 Hz')),log
+    assert all(x in log for x in (f'{WIDTH}x{HEIGHT}','30 fps','00:01:57.00','Audio: aac','48000 Hz')),log
     assert int(re.search(r'frame=\s*(\d+)',log)[1])==TOTAL,log
-    print('1280x720, 30 fps, 3510 frames, 117 s, AAC 48 kHz')
+    print(f'{WIDTH}x{HEIGHT}, 30 fps, 3510 frames, 117 s, AAC 48 kHz')
     events.audit(MOVIE,*events.prepare(SHEET))
     track = events.decode(MOVIE)
     for a,b in [(6,18),(30,43.9),(45,47),(106,TOTAL/30)]:
         assert not np.any(track[round(a*48000):round(b*48000)])
     print('Quiet intervals OK')
+    check_afternoons()
 
 
 if __name__=='__main__':
     CHECK.mkdir(parents=True,exist_ok=True)
     rows,hits = timing()
     trial.init()
-    if sys.argv[1:]==['render']:
+    args = [x for x in sys.argv[1:] if x!='--hd']
+    if args==['render']:
         angles = np.array([clock_at(i)[1][0] for i in range(360)])
         write_cues(rows,hits,angles,TOTAL,-30,1320,SHEET)
         with TemporaryDirectory(dir=CHECK) as tmp:
@@ -165,8 +209,8 @@ if __name__=='__main__':
             events.prepare(SHEET)[0].tofile(pcm)
             render(rows,pcm)
         verify()
-    elif sys.argv[1:]==['verify']:
+    elif args==['verify']:
         verify()
     else:
-        for arg in sys.argv[1:]:
+        for arg in args:
             g.save(image(int(arg),rows),str(CHECK/f'f{arg}.jpg'),97)
