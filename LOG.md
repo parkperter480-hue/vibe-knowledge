@@ -2,6 +2,11 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，制作技能对照）
+
+- 按 Park 要求核对 U 盘 `E:\Vibe coding知识大赏\Codex\vibe-knowledge-cinema\`、`Muse\SKILL.md` 与 GitHub `HeyChengC/vibe-knowledge-film@f3e65d3`、`Jogzh/concept-reel@e33ad6c`。
+- 新增 [docs/制作技能差异对照.md](docs/制作技能差异对照.md)，方便换机时区分参考方法、星织旧流程、现行技能和 Park 后续决定。更新 STATUS.md。只记录差异，未修改技能、制作规则、工程或视频。
+
 ## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，V3.2 高清修订）
 
 - 开工拉取确认 `8cde1b3`。Park 本轮指定直接生成 1080p。已按[高清修订说明](episodes/01-tongbu/06-高清修订-v3.2.md)重绘 00:59–01:09，移除爸爸换色逻辑。00:59.600–01:00.400 固定机位叠化，蓝绿外套、爸爸站位和窗框保持一致，玻璃上渐显暖光、斜照和树影，男孩从左边再次跑来。字幕在合成后绘制，时间轴不变。
