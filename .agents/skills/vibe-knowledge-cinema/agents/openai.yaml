@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe 知识大赏 · 情感短片 V2"
+  short_description: "从科学现象写到生活故事，按镜头选择二维或三维渲染，制作并验收事件音效短片"
+  default_prompt: "用 $vibe-knowledge-cinema 将这个知识点写成情感短片，先给出分镜和每段的渲染选择。"

@@ -2,6 +2,12 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，制作技能 V2）
+
+- 从 `58c2f52` 开工，以 U 盘 `E:\Vibe coding知识大赏\Codex\vibe-knowledge-cinema` 为基础另存 [仓库技能 V2](.agents/skills/vibe-knowledge-cinema/SKILL.md)。保持调用名，保留 V1 与《同步》工程。结合 GitHub 讲解方法重写六种镜头处理、自查与分镜表，加入[《同步》复盘](.agents/skills/vibe-knowledge-cinema/references/同步复盘.md)。更新 README 的入口及旧分工，给 docs/制作技能差异对照.md 加历史说明，防止换机误用 V1。
+- [render.py](.agents/skills/vibe-knowledge-cinema/scripts/render.py) 按镜头建议引擎，按已有场景接口导出。已测 Skia、Canvas 2D、Three.js、Blender 四路 720p/30 fps、单事件 AAC、全帧解码与抽帧，复测全局起点 6 帧。通过技能校验、链接、12 个选型和 4 个错误处理检查。Blender 实测 bpy 后端，未测桌面 CLI。程序核验音效，未做手机试听或全片测试。
+- 仓库外 `D:\Vibe-Exports\Skill-V2-验证\` 保留 skia、canvas、three、blender 各自的 .mp4 与 .jpg，另有 -offset 局部测试、cube.blend、e9/e30/e90.json、tick.wav 和依赖。Python 3.12 使用原 V3 工程 .deps 和 ffmpeg.exe，Node 使用原 Playwright、Chrome 和验证目录 node_modules 中的 Three.js 0.188.0。Blender 测试用 Python 3.13 单独加载验证目录 blender 中的 bpy 5.3.1。依赖未入库，.gitignore 增加 node_modules 与 .venv。无正片变更。
+
 ## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，渲染方式核对）
 
 - 应 Park 询问，核对 GitHub 两个渲染入口和本机依赖。在内存中对 2,000 个光点分别做三轮 720p、30 帧绘制及 H.264 编码，检查乱序重绘和逐帧解码。Canvas + Node Playwright + Chrome 中位 2.073 秒，Python/Skia 中位 1.137 秒。限本机测试场景，不推断全片画质或速度。

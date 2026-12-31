@@ -1,6 +1,6 @@
 # 当前状态
 
-更新：2026-12-31（Codex，V3.2 高清版已按 Park 要求去掉换装，待验收）
+更新：2026-12-31（Codex，制作技能 V2 已入库，《同步》V3.2 高清版待 Park 验收）
 
 ## 第01期《同步》
 
@@ -25,7 +25,7 @@
 
 ## 协作
 
-- 本机已通过 [Canvas + Playwright 与 Skia 小测试](docs/制作技能差异对照.md)。可用 Node 调用 Chrome 出帧。现有《同步》工程继续用 Python/Skia，未迁移或改片。
-- 2026-12-31 已核对[本地制作技能与 GitHub 参考的差异](docs/制作技能差异对照.md)。现行技能在 U 盘 Codex 目录，星织旧稿供追溯。技能和本期交付规则均未改，下一步仍由 Park 验收 V3.2。
+- 当前使用仓库内的 [vibe-knowledge-cinema V2](.agents/skills/vibe-knowledge-cinema/SKILL.md)。U 盘 V1 与星织旧稿供追溯。[历史差异对照](docs/制作技能差异对照.md) 保留升级前的比较。
+- 已验证 Skia、Canvas、Three.js、Blender 四路 720p 事件版小样和局部取帧。换机按[选型与渲染](.agents/skills/vibe-knowledge-cinema/references/选型与渲染.md)准备所需依赖。《同步》继续用原 Skia 工程。下一期由 Codex 按镜头选型并先试最难一镜。
 - 本仓库为唯一账本，约定见 AGENTS.md；每次开工先拉取，收工更新 STATUS 与 LOG 后推送。两台电脑均可同时使用 Codex 与 Muse，避免同时改同一文件。
 - 视频试片与渲染库不进仓库（.gitignore 已覆盖），存放位置记在 LOG。

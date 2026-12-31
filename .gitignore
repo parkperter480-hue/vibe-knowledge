@@ -7,6 +7,8 @@ part*.mp4
 
 # 渲染依赖库与缓存
 .deps/
+node_modules/
+.venv/
 .lib/
 __pycache__/
 *.pyc

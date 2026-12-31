@@ -2,18 +2,18 @@
 
 Park 的 vibe coding 知识视频共享账本。星织（Muse）与 Codex 从这里拉取同一份当前状态，更新后推回。
 
-## 阵容与分工
+## 制作技能 V2
 
-- **Park（老板）**：选题拍板、剪映组装、抖音发布、最终验收
-- **星织**：选题调研、脚本与分镜、事实审查、评价修改、BGM 选曲、维护本仓库状态
-- **GPT**：视频画面生成
-- **Codex / 6.3 astra**：外部审查，报告提交到 `reviews/`
+从仓库打开 [vibe-knowledge-cinema](.agents/skills/vibe-knowledge-cinema/SKILL.md)。例如“用 $vibe-knowledge-cinema 做一期潮汐锁定，先给分镜和渲染选择，不出片”。V2 沿用旧调用名，已有个人安装时以本仓库路径为准。
 
-## 文件归属（防冲突）
+- [视觉讲解方法](.agents/skills/vibe-knowledge-cinema/references/视觉讲解.md) · [《同步》复盘](.agents/skills/vibe-knowledge-cinema/references/同步复盘.md)
+- [分镜表](.agents/skills/vibe-knowledge-cinema/assets/分镜表.md) · [选型、依赖和渲染](.agents/skills/vibe-knowledge-cinema/references/选型与渲染.md)
+- 只试选型时，在仓库根目录执行以下命令。每对引号里写一个镜头。
 
-- `STATUS.md`：星织维护，当前进度与阻塞
-- `docs/`：星织维护，风格分析、制作流程、选题、BGM 指南
-- `episodes/`：星织维护，每期脚本与分镜；Codex 只提意见不直接改
-- `reviews/`：Codex 维护，审查报告
+```powershell
+python .agents/skills/vibe-knowledge-cinema/scripts/render.py "两组相位曲线" "网页交互" "绕到月背" "写实材质"
+```
 
-开工前先 `git pull`，改完及时提交推送。提交信息写清改了什么。
+## 协作
+
+Park 定稿、选配乐和发布。Codex 负责文案、分镜、动画、渲染和验片，星织在 reviews/ 点评。开工拉取，读[协作约定](AGENTS.md)、[当前状态](STATUS.md)和[日志](LOG.md)。收工更新状态与日志并推送。视频、音源和第三方依赖留在仓库外。
