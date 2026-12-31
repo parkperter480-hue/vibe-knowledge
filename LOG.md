@@ -2,6 +2,11 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，渲染方式核对）
+
+- 应 Park 询问，核对 GitHub 两个渲染入口和本机依赖。在内存中对 2,000 个光点分别做三轮 720p、30 帧绘制及 H.264 编码，检查乱序重绘和逐帧解码。Canvas + Node Playwright + Chrome 中位 2.073 秒，Python/Skia 中位 1.137 秒。限本机测试场景，不推断全片画质或速度。
+- 把条件、结果与适用范围补入 [docs/制作技能差异对照.md](docs/制作技能差异对照.md)，更新 STATUS.md。未安装依赖、改动 Skill 或渲染正片，无新增媒体文件。
+
 ## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，制作技能对照）
 
 - 按 Park 要求核对 U 盘 `E:\Vibe coding知识大赏\Codex\vibe-knowledge-cinema\`、`Muse\SKILL.md` 与 GitHub `HeyChengC/vibe-knowledge-film@f3e65d3`、`Jogzh/concept-reel@e33ad6c`。

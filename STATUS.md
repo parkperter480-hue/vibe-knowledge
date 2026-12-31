@@ -25,6 +25,7 @@
 
 ## 协作
 
+- 本机已通过 [Canvas + Playwright 与 Skia 小测试](docs/制作技能差异对照.md)。可用 Node 调用 Chrome 出帧。现有《同步》工程继续用 Python/Skia，未迁移或改片。
 - 2026-12-31 已核对[本地制作技能与 GitHub 参考的差异](docs/制作技能差异对照.md)。现行技能在 U 盘 Codex 目录，星织旧稿供追溯。技能和本期交付规则均未改，下一步仍由 Park 验收 V3.2。
 - 本仓库为唯一账本，约定见 AGENTS.md；每次开工先拉取，收工更新 STATUS 与 LOG 后推送。两台电脑均可同时使用 Codex 与 Muse，避免同时改同一文件。
 - 视频试片与渲染库不进仓库（.gitignore 已覆盖），存放位置记在 LOG。
