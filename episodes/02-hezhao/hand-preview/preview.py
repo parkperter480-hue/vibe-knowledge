@@ -24,7 +24,7 @@ def main(folder, version):
         work = Path(tmp)
         source, _ = make_source(work)
         stills = {378: '蓝棒-12.6秒-F378.png', 744: '橘棒-24.8秒-F744.png'}
-        design = 'grip-v2.js' if version == 2 else 'grip.js'
+        design = 'grip.js' if version == 1 else f'grip-v{version}.js'
         original.still(work, with_grip(source, design), list(stills))
         for f, name in stills.items():
             (work / f'frame{f}.png').replace(folder / name)
@@ -34,6 +34,6 @@ def main(folder, version):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('folder', type=Path)
-    parser.add_argument('--version', type=int, choices=(1, 2), default=1)
+    parser.add_argument('--version', type=int, choices=(1, 2, 3), default=1)
     args = parser.parse_args()
     main(args.folder.resolve(), args.version)

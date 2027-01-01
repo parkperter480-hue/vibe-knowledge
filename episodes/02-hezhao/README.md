@@ -2,7 +2,7 @@
 
 **当前版本 V1.2 · 65 秒 · Park 认可结尾，握棒细化待看静帧**
 
-本轮只出[握棒静帧](hand-preview/preview.py)，蓝棒 12.6 秒、橘棒 24.8 秒。用 `--version 2` 复现[细指轻握与宽掌实握](hand-preview/grip-v2.js)，省略该参数仍出首稿。两张 PNG 的仓库外路径见 [LOG](../../LOG.md)。原视频和 V1.2 生成入口不变。
+本轮只出[握棒静帧](hand-preview/preview.py)，蓝棒 12.6 秒、橘棒 24.8 秒。用 `--version 3` 复现[加长荧光棒和新握姿](hand-preview/grip-v3.js)，`--version 2` 保留[二稿](hand-preview/grip-v2.js)，省略该参数仍出首稿。两张 PNG 的仓库外路径见 [LOG](../../LOG.md)。原视频和 V1.2 生成入口不变。
 
 本目录只收《合照》的制作文件。新版本另存，修订时更新下面的入口。成片、试片和音源留仓库外。
 
