@@ -1,6 +1,11 @@
 # vibe-knowledge
 
-Park 的 vibe coding 知识视频共享账本，抖音账号“海岛邮筒📮”。星织（Muse）与 Codex 从这里拉取同一份当前状态，更新后推回。第01期《同步》已于 2026-12-31 发布；后续已决定转向轻量短片方向，第二期话题先不定，详见 [STATUS.md](STATUS.md)。
+Park 的 vibe coding 知识视频共享账本，抖音账号“海岛邮筒📮”。星织（Muse）与 Codex 从这里拉取同一份当前状态，更新后推回。各期独立存放，最新进度见 [STATUS.md](STATUS.md)。
+
+## 分期入口
+
+- [第02期《合照》](episodes/02-hezhao/README.md) · V1 脚本与分镜，待星织审读
+- [第01期《同步》](episodes/01-tongbu/) · 已于 2026-12-31 发布
 
 ## 制作技能 V3
 
