@@ -2,6 +2,13 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，制作 Skill V3）
+
+- 拉取星织 07aa31a 和更正 f0e8766，按 Park 要求只升级通用制作技能。采纳最新更正，第二期未定题，不将候选题写进技能，不改 episodes/、reviews/ 或 docs/。README 与 AGENTS 仅同步技能入口和口径，交星织查阅。
+- .agents/skills/vibe-knowledge-cinema/SKILL.md 及 agents/、assets/、references/ 更新为 V3。依照非常规浪漫的拆解，把同一物件、可见证据和视角变化写进选题、分镜与验收。采纳单概念、精简人物和一次揭晓，先按 55–60 秒试排。允许用动作和留白传达情绪，不强制金句或固定曲目。保留无口播、短事件音效和审片分辨率约定。原技能逐文件存入 archive/v2/vibe-knowledge-cinema/。
+- scripts/render.py 增加三维点云等镜头选型，scripts/browser.cjs 加载本地模块、检查着色器错误及跳帧复现。新增 scripts/particles.mjs、assets/纸飞机.three.mjs、references/粒子与三维.md。五秒练习只验证相机绕行、点云对齐和折痕尾迹，不对应任何一期。
+- 仓库外 D:\Vibe-Exports\Skill-V3-验证\ 下的 纸飞机-b.mp4（720p、30 fps、150 帧）、纸飞机-b.jpg（六帧对照）、paper.wav 和 纸响.json。通过技能格式、16 项选型、Skia / Canvas / Three.js 样例检查，独立重渲 F88–95 与视频对应画面对照通过，纸响位于 F120，无额外声段。此次未重跑 Blender，未做手机外放验收。
+
 ## 2027-01-01 · 星织 · 云端（第二期话题更正）
 
 - Park 决定第二期话题先不定，取代上一条补充中“《盲点》已定题”的说法；《盲点》降为候选。STATUS、AGENTS、README 与 reviews 补充文件已同步更正。待新方向与 skill 更新后再定题。同时按 Park 要求撤下 reviews 补充文件中的 skill 更新清单：skill 由 Codex 自行修改，星织只在修改后查阅。

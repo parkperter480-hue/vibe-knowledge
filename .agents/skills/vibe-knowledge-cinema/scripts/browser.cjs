@@ -1,5 +1,5 @@
 'use strict';
-// Only the selected scene and local Three.js modules are served. No HTTP server.
+// Only the selected scene and known local modules are served. No HTTP server.
 const fs = require('node:fs');
 const path = require('node:path');
 const {once} = require('node:events');
@@ -10,6 +10,7 @@ async function main() {
   const [start, count, width, height] = numbers.map(Number);
   const files = new Map([['/scene.mjs', scene]]);
   if (engine === 'three') {
+    files.set('/particles.mjs', path.join(__dirname, 'particles.mjs'));
     const build = path.dirname(require.resolve('three'));
     for (const name of ['three.module.js', 'three.core.js']) {
       files.set('/' + name, path.join(build, name));
@@ -25,6 +26,11 @@ async function main() {
                                        serviceWorkers: 'block'});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    page.on('console', msg => {
+      if (msg.type() === 'error' && /shader|webgl|gl_invalid/i.test(msg.text())) {
+        errors.push(msg.text());
+      }
+    });
     await page.route('**/*', route => {
       const url = new URL(route.request().url());
       if (url.origin !== 'https://shot.invalid') return route.abort();
@@ -56,10 +62,14 @@ async function main() {
       return png;
     }
     const first = await shot(start);
+    const middle = start + Math.floor(count / 2);
+    const midShot = await shot(middle);
     await shot(start + count - 1);
     if (!first.equals(await shot(start))) throw Error('Non-repeatable frame ' + start);
     for (let i = 0; i < count; i++) {
-      if (!process.stdout.write(i ? await shot(start + i) : first)) await once(process.stdout,'drain');
+      const png = i ? await shot(start + i) : first;
+      if (start + i === middle && !midShot.equals(png)) throw Error('Non-repeatable frame ' + middle);
+      if (!process.stdout.write(png)) await once(process.stdout,'drain');
     }
   } finally {
     await browser.close();

@@ -13,13 +13,17 @@ HERE = Path(__file__).resolve().parent
 FF = os.environ.get("FFMPEG") or "ffmpeg"
 EXT = {"skia": ".py", "canvas": ".canvas.mjs", "three": ".three.mjs", "blender": ".blend"}
 # Explicit shot requirements outrank topic hints. Existing work takes precedence.
-NEEDS = {"physical": "blender", "depth": "three", "web": "canvas", "flat": "skia"}
+NEEDS = {"physical": "blender", "depth": "three", "web": "canvas", "flat": "skia",
+         "cloud": "three"}
 HINTS = [
+    ("canvas", "网页交互 网页响应 可拖动"),
+    ("skia", "固定注视 注视点 注视实验"),
     ("blender", "写实材质 光线追踪 真实折射 真实反射 焦散 刚体碰撞 流体仿真 布料模拟 电影级写实 cycles blender"),
-    ("three", "空间几何 三维 3d 透视遮挡 环绕镜头 绕到背面 绕到月背 转到月背 遮挡关系 体积剖切 拆装 机械剖面 webgl three.js"),
+    ("three", "空间几何 三维 3d 透视遮挡 环绕镜头 绕到背面 绕到月背 转到月背 遮挡关系 体积剖切 拆装 机械剖面 webgl three.js 空间视差 纵深视差 镜头绕行 绕拍 体积粒子 粒子隧道 粒子穿越 从侧面看"),
     ("canvas", "交互 网页 浏览器 动态排版 字形变换 时间轴拖动 canvas"),
-    ("skia", "二维 2d 平面 曲线 统计图 投影图 数据对照 模型计算 步态 人物 父子 字幕卡"),
-    ("three", "行星 月球 天体 太阳系 宇宙 齿轮 立方体"),
+    ("skia", "二维 2d 平面 轨迹图 曲线 统计图 投影图 数据对照 模型计算 步态 字幕卡"),
+    ("three", "粒子云 点云 粒子聚合 粒子成形 粒子场 粒子星河 行星 月球 天体 太阳系 宇宙 齿轮 立方体"),
+    ("skia", "光点 拖尾 线条"),
 ]
 
 

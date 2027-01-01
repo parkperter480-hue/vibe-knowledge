@@ -2,9 +2,11 @@
 
 Park 的 vibe coding 知识视频共享账本，抖音账号“海岛邮筒📮”。星织（Muse）与 Codex 从这里拉取同一份当前状态，更新后推回。第01期《同步》已于 2026-12-31 发布；后续已决定转向轻量短片方向，第二期话题先不定，详见 [STATUS.md](STATUS.md)。
 
-## 制作技能 V2（待按新方向更新）
+## 制作技能 V3
 
-从仓库打开 [vibe-knowledge-cinema](.agents/skills/vibe-knowledge-cinema/SKILL.md)。例如“用 $vibe-knowledge-cinema 做一期潮汐锁定，先给分镜和渲染选择，不出片”。V2 沿用旧调用名，已有个人安装时以本仓库路径为准。
+从仓库打开 [vibe-knowledge-cinema](.agents/skills/vibe-knowledge-cinema/SKILL.md)。V3 沿用调用名 $vibe-knowledge-cinema。默认按一分钟设计，优先用物件、粒子和视角变化讲清一个概念，让同一个画面在揭晓前后有不同含义。已有个人安装时以本仓库路径为准。
+
+- [粒子与三维](.agents/skills/vibe-knowledge-cinema/references/粒子与三维.md) · [五秒技术练习](.agents/skills/vibe-knowledge-cinema/assets/纸飞机.three.mjs) · [V2 存档](archive/v2/vibe-knowledge-cinema/SKILL.md)
 
 - [视觉讲解方法](.agents/skills/vibe-knowledge-cinema/references/视觉讲解.md) · [《同步》复盘](.agents/skills/vibe-knowledge-cinema/references/同步复盘.md)
 - [分镜表](.agents/skills/vibe-knowledge-cinema/assets/分镜表.md) · [选型、依赖和渲染](.agents/skills/vibe-knowledge-cinema/references/选型与渲染.md)
