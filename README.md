@@ -1,8 +1,8 @@
 # vibe-knowledge
 
-Park 的 vibe coding 知识视频共享账本。星织（Muse）与 Codex 从这里拉取同一份当前状态，更新后推回。
+Park 的 vibe coding 知识视频共享账本，抖音账号“海岛邮筒📮”。星织（Muse）与 Codex 从这里拉取同一份当前状态，更新后推回。第01期《同步》已于 2026-12-31 发布；后续已决定转向轻量短片方向，第二期为《盲点》，详见 [STATUS.md](STATUS.md)。
 
-## 制作技能 V2
+## 制作技能 V2（待按新方向更新）
 
 从仓库打开 [vibe-knowledge-cinema](.agents/skills/vibe-knowledge-cinema/SKILL.md)。例如“用 $vibe-knowledge-cinema 做一期潮汐锁定，先给分镜和渲染选择，不出片”。V2 沿用旧调用名，已有个人安装时以本仓库路径为准。
 
