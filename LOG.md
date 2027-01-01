@@ -2,6 +2,12 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，《合照》握棒静帧二稿）
+
+- 从 `5dcfca5` 开工。Park 要求区分两只手，并让蓝棒的手指更修长自然。查阅[动漫手部握物教程](https://www.animeoutline.com/draw-anime-hands-holding-something-step-by-step/)和卡通握笔、持花姿势参考，另写 [Canvas 二稿](episodes/02-hezhao/hand-preview/grip-v2.js)。蓝棒暂定女生，食指弯过棒身，拇指在后承托，后三指错开，细腕配星形发绳。橘棒暂定男生，宽掌实握，拇指压在前面。
+- 沿用本期环境，运行 `python episodes/02-hezhao/hand-preview/preview.py "D:\Vibe-Exports\合照-V1.2-握棒静帧-二稿" --version 2`。目录下为 `蓝棒-12.6秒-F378.png`、`橘棒-24.8秒-F744.png`，另有同两帧的放大核对图 `D:\Vibe-Exports\合照-V1.2-握棒二稿-局部对照.png`。首稿与原片保留。
+- 已看局部与整帧，并与首稿逐像素对比。两帧均为 1280 × 720，改动只在左侧实景，右侧光轨和字幕不变。未渲视频、未检验动态，待 Park 看图。
+
 ## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，《合照》握棒静帧）
 
 - 拉取至 `36efd93`。Park 认可 V1.2，要求仅细化手部、先看一两帧。新增[握棒绘制](episodes/02-hezhao/hand-preview/grip.js)和[静帧入口](episodes/02-hezhao/hand-preview/preview.py)。复现时沿用本期环境，运行 `python episodes/02-hezhao/hand-preview/preview.py "D:\Vibe-Exports\合照-握棒复查"`。
