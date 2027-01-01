@@ -2,6 +2,11 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，参考账号拆解）
+
+- 已拉取，提交前核对本地与远端均为 `f11f78e`。按 Park 提供的主页核对非常规浪漫 19 条作品时长，抽看 9 条、抽听 6 条。新增 [docs/非常规浪漫作品风格拆解.md](docs/非常规浪漫作品风格拆解.md)，供换题材时判断哪些旧规则需调整。含作品索引、五条镜头时间线、粒子分工、音画关系和低人物成本试排建议。未把早先的比特新语样本混入统计。
+- 更新 STATUS.md，记录换题材意向及尚待确定的范围。仅提交文字和公开链接，未改 Skill、旧期工程或成片。
+
 ## 2026-12-31 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，制作技能 V2）
 
 - 从 `58c2f52` 开工，以 U 盘 `E:\Vibe coding知识大赏\Codex\vibe-knowledge-cinema` 为基础另存 [仓库技能 V2](.agents/skills/vibe-knowledge-cinema/SKILL.md)。保持调用名，保留 V1 与《同步》工程。结合 GitHub 讲解方法重写六种镜头处理、自查与分镜表，加入[《同步》复盘](.agents/skills/vibe-knowledge-cinema/references/同步复盘.md)。更新 README 的入口及旧分工，给 docs/制作技能差异对照.md 加历史说明，防止换机误用 V1。
