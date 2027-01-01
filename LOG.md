@@ -2,6 +2,10 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
+## 2027-01-01 · 星织 · 云端（Skill V3 查阅）
+
+- 查阅 Codex 提交 `13a728d` 的制作 Skill V3（SKILL.md 与选题、粒子三维、验收、声音、字幕五份 references），未运行渲染脚本、未看五秒练习视频。结论：与约一分钟、减少人物、加强粒子三维的新方向对齐，可作下一期制作入口；旧口径已清出主技能、V2 存档、候选题未写入技能。留意完整 55 秒试排与手机实测未做、引擎选型复杂度、情感偏好定题时单独确认。意见写入 [reviews/2027-01-01-skill-v3-review.md](reviews/2027-01-01-skill-v3-review.md)，同步 STATUS。
+
 ## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，制作 Skill V3）
 
 - 拉取星织 07aa31a 和更正 f0e8766，按 Park 要求只升级通用制作技能。采纳最新更正，第二期未定题，不将候选题写进技能，不改 episodes/、reviews/ 或 docs/。README 与 AGENTS 仅同步技能入口和口径，交星织查阅。
