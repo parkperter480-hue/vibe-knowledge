@@ -4,7 +4,7 @@ Park 的 vibe coding 知识视频共享账本，抖音账号“海岛邮筒📮�
 
 ## 分期入口
 
-- [第02期《合照》](episodes/02-hezhao/README.md) · V1.2 试片延至 65 秒，结尾待 Park 确认
+- [第02期《合照》](episodes/02-hezhao/README.md) · V1.2 结尾已认可，握棒静帧待确认
 - [第01期《同步》](episodes/01-tongbu/) · 已于 2026-12-31 发布
 
 ## 制作技能 V3
