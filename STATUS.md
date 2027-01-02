@@ -1,12 +1,12 @@
 # 当前状态
 
-更新：2027-01-01（《合照》V1.2 结尾与整体已获 Park 认可。握棒三稿蓝手已确认，黄棒握姿已重画，待 Park 看静帧。未重渲视频。）
+更新：2027-01-02（Park 选用《合照》原 V1.2 试片。另出 19 秒结尾预览，待 Park 确认新增尾句。）
 
 ## 第02期《合照》
 
 - [本期入口](episodes/02-hezhao/README.md) · [V1.2 结尾与时间表](episodes/02-hezhao/05-结尾修订-v1.2.md) · [生成程序](episodes/02-hezhao/trial-v1.2/build_ending.py)。屏 01–15 仍用 [V1.1 脚本](episodes/02-hezhao/03-脚本-v1.1.md)和[分镜](episodes/02-hezhao/04-分镜-v1.1.md)，旧稿、原片与审读均保留。
 - 当前试片在本机 `D:\Vibe-Exports\合照-V1.2-试片\合照-V1.2-720p-事件音效.mp4`。1280 × 720，30 fps，65 秒，20 屏字幕，六处短音，无口播、无 BGM。配乐由 Park 负责，无需歌词。
-- 保留 V1.2 的“算。”和“第一张合照／也是最后一张”，[星织点评](reviews/02-hezhao/2027-01-01-合照-v1.2-试片点评.md)已回应。[握棒三稿](episodes/02-hezhao/hand-preview/grip-v3.js)加长两根荧光棒，蓝棒 F378 按已确认版本保留。下一步请 Park 看 `D:\Vibe-Exports\合照-V1.2-黄棒手势-改前改后.png` 右图，确认黄棒（片中称橘色）F744 的握姿。尚未检验动态效果或合入试片。
+- [结尾预览](episodes/02-hezhao/ending-preview/preview.py)取原片最后 15 秒，另接 4 秒黑底尾句「那晚，光替你等了我。」。下一步请 Park 看 `D:\Vibe-Exports\合照-结尾金句预览\合照-结尾金句-19秒-720p-事件音效.mp4`，确认是否采用。当前 65 秒原片不变。
 
 ## 第01期《同步》
 

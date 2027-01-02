@@ -2,23 +2,10 @@
 
 最新在上。每次收工追加一条：日期、执行者、设备、做了什么、产出在哪。
 
-## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，《合照》握棒静帧三稿）
+## 2027-01-02 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，《合照》V1.2 结尾预览）
 
-- 拉取至 `c9aa730`。新增[三稿](episodes/02-hezhao/hand-preview/grip-v3.js)，两根荧光棒发光段从 53 加到 79 像素，保持尖端轨迹，手沿棒身下移。蓝棒手指收细、舒展，Park 已确认。随后仅重画黄棒（字幕称橘色）握姿，食指弯曲、拇指斜搭，后三指错开，减轻僵硬感。
-- 复现命令 `python episodes/02-hezhao/hand-preview/preview.py "D:\Vibe-Exports\合照-V1.2-握棒静帧-三稿" --version 3`。目录内为 `蓝棒-12.6秒-F378.png` 和 `橘棒-24.8秒-F744.png`。同两帧的核对图在 `D:\Vibe-Exports\合照-V1.2-握棒三稿-局部对照.png` 与 `D:\Vibe-Exports\合照-V1.2-黄棒手势-改前改后.png`（左旧右新）。修改前 F744 留在 `D:\Vibe-Exports\合照-橘棒-三稿调整前-F744.png`。
-- 两帧均为 1280 × 720。最后修黄手前后 F378 文件哈希相同，F744 的差异仅在手部 63 × 67 像素范围内。未改动原片、未渲新视频或检验动态，待 Park 看黄手。
-
-## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，《合照》握棒静帧二稿）
-
-- 从 `5dcfca5` 开工。Park 要求区分两只手，并让蓝棒的手指更修长自然。查阅[动漫手部握物教程](https://www.animeoutline.com/draw-anime-hands-holding-something-step-by-step/)和卡通握笔、持花姿势参考，另写 [Canvas 二稿](episodes/02-hezhao/hand-preview/grip-v2.js)。蓝棒暂定女生，食指弯过棒身，拇指在后承托，后三指错开，细腕配星形发绳。橘棒暂定男生，宽掌实握，拇指压在前面。
-- 沿用本期环境，运行 `python episodes/02-hezhao/hand-preview/preview.py "D:\Vibe-Exports\合照-V1.2-握棒静帧-二稿" --version 2`。目录下为 `蓝棒-12.6秒-F378.png`、`橘棒-24.8秒-F744.png`，另有同两帧的放大核对图 `D:\Vibe-Exports\合照-V1.2-握棒二稿-局部对照.png`。首稿与原片保留。
-- 已看局部与整帧，并与首稿逐像素对比。两帧均为 1280 × 720，改动只在左侧实景，右侧光轨和字幕不变。未渲视频、未检验动态，待 Park 看图。
-
-## 2027-01-01 · Codex · LAPTOP-IPBFGUJQ（Windows，D:\vibe-knowledge，《合照》握棒静帧）
-
-- 拉取至 `36efd93`。Park 认可 V1.2，要求仅细化手部、先看一两帧。新增[握棒绘制](episodes/02-hezhao/hand-preview/grip.js)和[静帧入口](episodes/02-hezhao/hand-preview/preview.py)。复现时沿用本期环境，运行 `python episodes/02-hezhao/hand-preview/preview.py "D:\Vibe-Exports\合照-握棒复查"`。
-- 回应[星织点评](reviews/02-hezhao/2027-01-01-合照-v1.2-试片点评.md)：保留同屏比例、时间轴、65 秒结尾及原声。采纳锥形影子的问题，按 Park 要求提升握姿可辨性，改画手腕、拇指压握、四指弯曲和有织纹的校服袖口，分配蓝橘反光。本次不放大片头半星，避免改动已认可的其他画面。
-- 仓库外 `D:\Vibe-Exports\合照-V1.2-握棒静帧\` 下仅交付 `蓝棒-12.6秒-F378.png`、`橘棒-24.8秒-F744.png` 两张 1280 × 720 PNG。与原场景同帧逐像素比较，变化仅限左侧实景，右侧光轨和字幕不变。尚未检验动态握持，未改原试片或渲染新视频。待 Park 看图。
+- Park 选用原试片 `D:\Vibe-Exports\合照-V1.2-试片\合照-V1.2-720p-事件音效.mp4`。已清理弃稿，核对原片文件哈希未变。回应[星织点评](reviews/02-hezhao/2027-01-01-合照-v1.2-试片点评.md)，沿用原画面、同屏比例、时间轴和原声，保留“算。”与“也是最后一张。”。
+- 按 Park 新要求另做[结尾预览](episodes/02-hezhao/ending-preview/)，原片 00:50–01:05 后接 4 秒，候选尾句「那晚，光替你等了我。」。样段在 `D:\Vibe-Exports\合照-结尾金句预览\合照-结尾金句-19秒-720p-事件音效.mp4`，同目录有 `合照-尾句.png`。已验 1280 × 720、30 fps、570 帧，手机与相纸声峰值在样段 0.4 秒和 7 秒，新增段静音、末尾全黑。未重渲全片，等 Park 确认尾句。
 
 ## 2027-01-01 · 星织 · 云端（《合照》V1.1/V1.2 试片点评）
 
